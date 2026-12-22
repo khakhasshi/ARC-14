@@ -9,9 +9,9 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/khakhasshi/ARC-14/main/DCU/ARC14_DCU.png">
   <title>ARC-14 · 人仔工坊</title>
   <link rel="icon" href="./assets/mark.svg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <link rel="preload" href="./assets/dcu.bin" as="fetch" crossorigin>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -58,7 +58,14 @@
         </div>
         <div class="tiles looks" id="looks"></div>
       </section>
-      <div class="rule"></div>
+      <section class="equipment">
+        <h2 id="gear-title">武器</h2>
+        <div id="gear" role="group" aria-labelledby="gear-title">
+          <button aria-pressed="true"><i data-icon="Hand"></i>空手</button>
+          <button aria-pressed="false"><img src="./assets/BK35.webp" alt="">BK-35</button>
+          <button aria-pressed="false"><img src="./assets/GC35.webp" alt="">GC-35</button>
+        </div>
+      </section>
       <section id="presets">
         <h2><i data-icon="PersonStanding"></i>动作预设</h2>
         <div class="tiles poses" id="poses"></div>

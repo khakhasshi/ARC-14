@@ -4,6 +4,7 @@ import gzip
 import json
 import struct
 import math
+import sys
 
 import bpy
 import numpy as np
@@ -44,5 +45,5 @@ def pack(name):
     print(out.name, out.stat().st_size)
 
 
-for variant in ('base', 'dcu'):
+for variant in (['gear'] if '--gear' in sys.argv else ['base', 'dcu', 'gear']):
     pack(variant)

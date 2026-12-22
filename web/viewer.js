@@ -7,6 +7,10 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = T.MathUtils.lerp;
 const material = new T.MeshStandardMaterial({vertexColors:true, roughness:.43, metalness:.035});
 const cache = new Map();
+function asset(key) {
+  if (!cache.has(key)) cache.set(key,load(key).catch(e=>{cache.delete(key);throw e;}));
+  return cache.get(key);
+}
 
 async function load(name) {
   const response = await fetch(`assets/${name}.bin`);
@@ -52,7 +56,7 @@ async function load(name) {
 }
 
 // Local axes and rotation order match design/arc_document.py. Z is up.
-function articulate(rig, a, explode, look, seat) {
+function articulate(rig, a, explode, look, seat, gear) {
   const {frames,parts} = rig;
   for (const frame of Object.values(frames)) {
     frame.position.lerpVectors(frame.userData.p,frame.userData.q,explode);
@@ -70,8 +74,13 @@ function articulate(rig, a, explode, look, seat) {
   }
   for (const mesh of parts) {
     const {mode,shift} = mesh.userData;
-    mesh.visible = mode==='all' || mode===look || (mode==='seat' && seat);
+    mesh.visible = mode==='all' || mode===look || (mode==='seat' && seat) || mode===gear;
     mesh.position.x = shift*explode;
+    if (mode===gear) {
+      // Stand the loose prop beside the parts, clear of the detached pins.
+      mesh.position.x = -19*explode;
+      mesh.rotation.set(0,-Math.PI/2*explode,(mode==='BK35'?18:23)*rad*explode);
+    }
   }
   frames.Figure.updateMatrixWorld(true);
 }
@@ -128,14 +137,30 @@ export class Viewer {
   async show(look) {
     const key = look==='base' ? 'base' : 'dcu';
     this.request = look;
-    if (!cache.has(key)) cache.set(key, load(key).catch(e=>{cache.delete(key);throw e;}));
-    const rig = await cache.get(key);
+    const rig = await asset(key);
     if (this.request!==look) return false;
     if (this.rig) this.scene.remove(this.rig.frames.Figure);
     this.look = look;
     this.rig = rig;
     this.scene.add(rig.frames.Figure);
     return true;
+  }
+
+  async mountProps() {
+    const rig = this.rig;
+    if (rig.holds) return;
+    const props = await asset('gear');
+    if (rig.holds) return;
+    rig.holds = props.poses;
+    for (const source of props.parts) {
+      const mesh = new T.Mesh(source.geometry,material);
+      mesh.name = source.name;
+      mesh.userData = source.userData;
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.visible = false;
+      rig.frames.WristR.add(mesh);
+      rig.parts.push(mesh);
+    }
   }
 
   palette(original,colors) {
@@ -183,7 +208,7 @@ export class Viewer {
   updateBody() {
     const {rig,current} = this;
     const explode = current[18];
-    articulate(rig,current,explode,this.look,this.seat);
+    articulate(rig,current,explode,this.look,this.seat,this.gear);
     const box = new T.Box3(), temp = new T.Box3();
     const feet = [];
     for (const part of rig.parts) {
@@ -202,7 +227,8 @@ export class Viewer {
       }
     }
     const width = box.max.x-box.min.x;
-    this.center = new T.Vector3(0,(box.max.y+box.min.y)*.26,(box.max.z+box.min.z)*.5);
+    this.center = new T.Vector3(this.gear?(box.max.x+box.min.x)*.3:0,
+      (box.max.y+box.min.y)*.26,(box.max.z+box.min.z)*.5);
     this.height = Math.max(39,box.max.z-box.min.z);
     this.width = Math.max(width,box.max.y-box.min.y);
     const floor = Math.min(...feet.map(b=>b.min.z));

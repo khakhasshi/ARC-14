@@ -15,6 +15,46 @@ sys.path.insert(0, str(ROOT / 'design'))
 import arc_document as rig
 
 
+def mesh_data(obj, data):
+    colors = np.rint(np.array(obj.ViewObject.DiffuseColor)[:, :3]*255).astype('uint8')
+    mesh = MeshPart.meshFromShape(Shape=obj.Shape.cleaned(), LinearDeflection=.028,
+                                  AngularDeflection=.34, Relative=False, Segments=True)
+    v, f = mesh.Topology
+    rgb = np.tile(colors[0], (len(f), 1))
+    if len(colors) > 1:
+        assert len(colors) == mesh.countSegments(), obj.Label
+        for i, col in enumerate(colors):
+            rgb[mesh.getSegment(i)] = col
+    key = obj.Name
+    data[key+'v'] = np.array([tuple(p) for p in v], np.float32)
+    data[key+'f'] = np.array(f, np.int32)
+    data[key+'c'] = rgb
+
+
+def save(name, data, frames, parts, poses):
+    path = ROOT / 'web' / '.work'
+    path.mkdir(exist_ok=True)
+    np.savez(path/(name+'.npz'), **data)
+    (path/(name+'.json')).write_text(json.dumps(dict(frames=frames, parts=parts, poses=poses)))
+    print(name, len(parts), 'parts', sum(len(data[k+'f']) for k, *_ in parts), 'triangles',
+          file=sys.__stdout__, flush=True)
+
+
+def props():
+    data, parts, poses = {}, [], {}
+    for code in ('BK35','GC35'):
+        doc = App.openDocument(str(ROOT / code / f'ARC14_{code}.FCStd'))
+        doc.recompute()
+        obj = doc.getObject('Mini'+code)
+        assert obj.getParentGeoFeatureGroup().Name == 'WristR'
+        # Shape includes the prop's local grip placement, without the arm transform.
+        mesh_data(obj, data)
+        parts.append([obj.Name, 'WristR', code])
+        poses[code] = [getattr(doc.Pose, k).Value for k in rig.KEYS]
+        App.closeDocument(doc.Name)
+    save('gear', data, {'WristR':[None,[0]*3,[0]*3]}, parts, poses)
+
+
 def export(name, source):
     doc = App.openDocument(str(ROOT / source))
     doc.Pose.姿势 = 1
@@ -34,39 +74,23 @@ def export(name, source):
             parent = parent.getParentGeoFeatureGroup()
         elif not obj.Visibility:
             continue
-        colors = np.rint(np.array(obj.ViewObject.DiffuseColor)[:, :3]*255).astype('uint8')
-        mesh = MeshPart.meshFromShape(Shape=obj.Shape.cleaned(), LinearDeflection=.028,
-                                      AngularDeflection=.34, Relative=False, Segments=True)
-        v, f = mesh.Topology
-        rgb = np.tile(colors[0], (len(f), 1))
-        if len(colors) > 1:
-            assert len(colors) == mesh.countSegments(), obj.Label
-            for i, col in enumerate(colors):
-                rgb[mesh.getSegment(i)] = col
-        key = obj.Name
-        data[key+'v'] = np.array([tuple(p) for p in v], np.float32)
-        data[key+'f'] = np.array(f, np.int32)
-        data[key+'c'] = rgb
-        parts.append([key, parent.Name, mode])
+        mesh_data(obj, data)
+        parts.append([obj.Name, parent.Name, mode])
     assert len(frames) == 15 and len(parts) == (21 if name == 'base' else 111), len(parts)
     doc.Pose.姿势 = rig.EXPLODED
     doc.recompute()
     for key, frame in frames.items():
         frame.append(list(doc.getObject(key).Placement.Base))
-    meta = dict(frames=frames, parts=parts, poses=[list(row.values()) for row in rig.POSES.values()])
-    path = ROOT / 'web' / '.work'
-    path.mkdir(exist_ok=True)
-    np.savez(path/(name+'.npz'), **data)
-    (path/(name+'.json')).write_text(json.dumps(meta))
-    print(name, len(parts), 'parts', sum(len(data[k+'f']) for k, *_ in parts), 'triangles',
-          file=sys.__stdout__, flush=True)
+    save(name, data, frames, parts, [list(row.values()) for row in rig.POSES.values()])
     App.closeDocument(doc.Name)
 
 
 def run():
     Gui.showMainWindow()
-    export('base', 'ARC14.FCStd')
-    export('dcu', 'DCU/ARC14_DCU.FCStd')
+    props()
+    if '--gear' not in sys.argv:
+        export('base', 'ARC14.FCStd')
+        export('dcu', 'DCU/ARC14_DCU.FCStd')
 
 
 if __name__ == '__main__':

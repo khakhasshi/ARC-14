@@ -3,12 +3,22 @@ from pathlib import Path
 import base64
 import io
 import subprocess
+import sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent
 assets = root.parent/'docs'/'assets'
 (root/'.work').mkdir(exist_ok=True)
+for code in ('BK35','GC35'):
+    im = Image.open(root.parent/code/(code+'.png')).convert('RGBA')
+    im = im.crop((0,0,im.width,int(im.height*.8)))
+    im.putalpha(im.convert('L').point(lambda v: min(255,(255-v)*4)))
+    im = im.crop(im.getbbox())
+    im.thumbnail((256,100),Image.Resampling.LANCZOS)
+    im.save(assets/(code+'.webp'),quality=95)
+if '--gear' in sys.argv:
+    sys.exit()
 subprocess.run(['node_modules/.bin/esbuild','viewer.js','--bundle','--format=iife',
                 '--global-name=ARC','--outfile=.work/view.js'],cwd=root,check=True)
 

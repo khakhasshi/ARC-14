@@ -42,6 +42,8 @@ Open hardware articulated minifigure with editable FreeCAD models, print files, 
 
 两款均为实心微缩塑胶道具，握柱直径 3.18 mm。各目录含单件和随手腕移动的装配模型。
 
+在线试摆：[装备 BK-35](https://khakhasshi.github.io/ARC-14/#BK35) · [装备 GC-35](https://khakhasshi.github.io/ARC-14/#GC35)。在「武器」栏切换道具或选择「空手」卸下。分享链接会保留道具和姿势。
+
 ### 注塑模具研究
 
 两版都采用 A1515 共用模座与六组可换模仁。各目录包含可动总装、STEP、DXF、评审图册、BOM 工作簿与数字检查记录。

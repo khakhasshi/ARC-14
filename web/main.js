@@ -2,12 +2,12 @@
 // ARC-14 · JIANGJINGZHE 江景哲
 import { createElement, Share2, Github, Download, Orbit, Minus, Plus, Rotate3d, Scan,
   Camera, Maximize, Minimize, Shirt, RotateCcw, PersonStanding, SlidersHorizontal,
-  ChevronRight, Dices, ArrowUpRight, Check, Pause } from 'lucide';
+  ChevronRight, Dices, ArrowUpRight, Check, Pause, Hand } from 'lucide';
 import { Viewer,clamp } from './viewer.js';
 
 const $ = id=>document.getElementById(id);
 const icons = {Share2,Github,Download,Orbit,Minus,Plus,Rotate3d,Scan,Camera,Maximize,
-  Shirt,RotateCcw,PersonStanding,SlidersHorizontal,ChevronRight,Dices,ArrowUpRight};
+  Shirt,RotateCcw,PersonStanding,SlidersHorizontal,ChevronRight,Dices,ArrowUpRight,Hand};
 function icon(data) {
   const el = createElement(data);
   el.setAttribute('aria-hidden','true');
@@ -21,6 +21,8 @@ const looks = [
   ['rest','包扎休养',['#dec397','#96936c','#75482f']],
 ];
 const names = ['站立','挥手','坐姿','迈步','平举','分解'];
+const gearCodes = ['', 'BK35', 'GC35'];
+let gear = '';
 const groups = ['躯干','左臂','右臂','左腿','右腿'];
 const arm = [['肩前摆',-70,120],['肩外展',0,90],['肘屈曲',0,90],['腕旋转',-180,180]];
 const leg = [['髋前摆',-45,90],['髋外展',0,12],['膝屈曲',0,90],['踝上勾',-20,20]];
@@ -51,6 +53,7 @@ function tile(parent,image,label,action) {
 }
 looks.forEach(([key,label],i)=>tile('looks',key,label,()=>changeLook(i)));
 names.forEach((name,i)=>tile('poses','pose'+(i+1),name,()=>preset(i+1)));
+[...$('gear').children].forEach((btn,i)=>btn.onclick=()=>equip(gearCodes[i]));
 groups.forEach((name,i)=>{
   const btn = document.createElement('button');
   btn.textContent = name;
@@ -81,12 +84,46 @@ function showInfo() {
 }
 function render(snap=false) {
   const seated = angles.slice(10).every((a,i)=>a===viewer.rig.poses[3][10+i]);
+  viewer.gear = gear;
+  pressed('gear',gearCodes.indexOf(gear));
   viewer.setPose(angles,Number(pose===6),seated,snap);
   pressed('poses',pose-1);
 }
+function poseAngles(i) {
+  const a = [...viewer.rig.poses[i]];
+  if (!gear || i===6) return a;
+  const hold = viewer.rig.holds[gear];
+  if (i===1) return [...hold];
+  if (i===5) a[9] = hold[9];
+  else a.splice(6,4,...hold.slice(6,10));
+  // Lift the seated GC-35 clear of the opposite hand and bent thigh.
+  if (i===3 && gear==='GC35') a[6] = 20;
+  return a;
+}
+async function equip(code) {
+  if (code===gear) return;
+  const id = ++sequence;
+  busy(true);
+  try {
+    if (code) await viewer.mountProps();
+    if (id!==sequence) return;
+    gear = code;
+    if (pose) preset(pose);
+    else {
+      angles.splice(6,4,...poseAngles(1).slice(6,10));
+      render();
+    }
+    if (editing) edit(true);
+  } catch (err) {
+    console.error(err);
+    status('道具加载失败，请重试');
+  } finally {
+    if (id===sequence) busy(false);
+  }
+}
 function preset(i,snap=false) {
   pose = i;
-  angles = [...viewer.rig.poses[i]];
+  angles = poseAngles(i);
   viewer.pan = [0,0];
   viewer.zoom = 1;
   render(snap);
@@ -154,6 +191,7 @@ $('shuffle').onclick = ()=>{
   const hand = ()=>[random(-45,100),random(8,84),random(0,90),random(-85,85)];
   const foot = ()=>[random(-22,42),random(0,12),random(0,42),random(-12,12)];
   angles = [random(-50,50),random(-24,24),...hand(),...hand(),...foot(),...foot()];
+  if (gear) angles.splice(6,4,...viewer.rig.holds[gear].slice(6,10));
   pose = 0;
   viewer.pan = [0,0];
   viewer.zoom = 1;
@@ -170,6 +208,7 @@ $('reset').onclick = ()=>{
   viewer.home();
   edit(false,0);
   group = 0;
+  gear = '';
   colors = [...looks[look][2]];
   viewer.palette(looks[look][2],colors);
   showInfo();
@@ -179,26 +218,27 @@ $('reset').onclick = ()=>{
 $('photo').onclick = ()=>{
   const link = document.createElement('a');
   link.href = viewer.snapshot();
-  link.download = `ARC-14-${looks[look][0]}-${pose||'custom'}.png`;
+  link.download = `ARC-14-${looks[look][0]}-${pose||'custom'}${gear?'-'+gear:''}.png`;
   link.click();
 };
 $('share').onclick = async()=>{
   const url = new URL(location.href);
   const state = [look,pose,...angles,viewer.yaw,viewer.pitch,viewer.zoom,...viewer.pan];
-  url.hash = state.map(x=>+x.toFixed(3)).join(',')+'~'+colors.map(c=>c.slice(1)).join('');
+  url.hash = state.map(x=>+x.toFixed(3)).join(',')+'~'+colors.map(c=>c.slice(1)).join('')+(gear?'~'+gear:'');
   try {
     await navigator.clipboard.writeText(url.href);
-    status('已复制链接，打开即可还原造型和姿势');
+    status('已复制链接，打开即可还原造型、道具和姿势');
   } catch {
     prompt('复制下方链接分享当前姿势',url.href);
   }
 };
 function restore() {
-  const [state,palette] = location.hash.slice(1).split('~');
+  const [state,palette,code] = location.hash.slice(1).split('~');
+  if (gearCodes.includes(state)) return changeLook(1,null,null,state);
   const v = state.split(',').map(Number);
   if (v.length!==25 || !v.every(Number.isFinite) || !looks[v[0]] ||
-      !Number.isInteger(v[1]) || v[1]<0 || v[1]>6) return changeLook(1);
-  changeLook(v[0],v,palette);
+      !Number.isInteger(v[1]) || v[1]<0 || v[1]>6) return changeLook(1,null,null,'');
+  changeLook(v[0],v,palette,gearCodes.includes(code)?code:'');
 }
 function busy(on) {
   for (const b of document.querySelectorAll('button:not(#retry)')) b.disabled = on;
@@ -213,11 +253,14 @@ function failure(text) {
   retry.onclick = ()=>location.reload();
   $('loading').replaceChildren(text,retry);
 }
-async function changeLook(index,state,palette) {
+async function changeLook(index,state,palette,code=gear) {
   const id = ++sequence;
   busy(true);
   try {
     if (!await viewer.show(looks[index][0]) || id!==sequence) return;
+    if (code) await viewer.mountProps();
+    if (id!==sequence) return;
+    gear = code;
     look = index;
     colors = /^[a-f0-9]{18}$/i.test(palette) ? palette.match(/.{6}/g).map(hex=>'#'+hex) : [...looks[look][2]];
     viewer.palette(looks[look][2],colors);
@@ -227,7 +270,7 @@ async function changeLook(index,state,palette) {
     viewer.home();
     if (state) {
       pose = state[1];
-      angles = pose ? [...viewer.rig.poses[pose]] : ranges.map(([,min,max],j)=>clamp(state[2+j],min,max));
+      angles = pose ? poseAngles(pose) : ranges.map(([,min,max],j)=>clamp(state[2+j],min,max));
       viewer.yaw = state[20]%360;
       viewer.pitch = clamp(state[21],-86,86);
       viewer.zoom = clamp(state[22],.52,3.8);

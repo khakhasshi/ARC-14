@@ -28,16 +28,28 @@ with sync_playwright() as pw:
         page.screenshot(path=out/('phone.png' if phone else 'desktop.png'),full_page=True)
         assert page.evaluate('document.body.scrollWidth <= innerWidth')
         assert page.locator('canvas').bounding_box()['height']>180
+        gear = page.locator('#gear button')
+        assert gear.first.get_attribute('aria-pressed')=='true'
+        for i in (1,2):
+            gear.nth(i).click()
+            page.wait_for_selector(f'#gear button:nth-child({i+1})[aria-pressed=true]')
+            settle(page)
+            page.screenshot(path=out/f'gear-{i}-{phone}.png',full_page=True)
         for i in (0,2,1):
             page.locator('#looks button').nth(i).click()
             page.wait_for_selector(f'#looks button:nth-child({i+1})[aria-pressed=true]')
             settle(page)
+            assert gear.nth(2).get_attribute('aria-pressed')=='true'
             if i==2: assert page.locator('#poses button').nth(2).get_attribute('aria-pressed')=='true'
         for i in range(6):
             page.locator('#poses button').nth(i).click()
             settle(page)
             assert page.locator('#poses button').nth(i).get_attribute('aria-pressed')=='true'
         page.click('#reset')
+        settle(page)
+        assert gear.first.get_attribute('aria-pressed')=='true'
+        gear.nth(1).click()
+        page.wait_for_selector('#gear button:nth-child(2)[aria-pressed=true]')
         settle(page)
         page.locator('canvas').click()
         assert page.is_visible('#manual')
@@ -57,10 +69,11 @@ with sync_playwright() as pw:
         page.click('#expand')
         page.click('#share')
         link = page.evaluate('navigator.clipboard.readText()')
-        assert '#1,0,23,' in link and '~437dd7' in link
+        assert '#1,0,23,' in link and '~437dd7' in link and link.endswith('~BK35')
         page.goto(link)
         page.reload()
         page.wait_for_selector('body[data-ready]')
+        assert gear.nth(1).get_attribute('aria-pressed')=='true'
         page.click('#adjust')
         assert page.locator('input[type=range]').first.input_value()=='23'
         assert page.locator('input[type=color]').first.input_value()=='#437dd7'
@@ -68,6 +81,11 @@ with sync_playwright() as pw:
         with page.expect_download() as download:
             page.click('#photo')
         assert download.value.path().stat().st_size>10000
+        assert 'BK35' in download.value.suggested_filename
+        gear.first.click()
+        assert gear.first.get_attribute('aria-pressed')=='true'
+        page.goto(url+'#GC35')
+        page.wait_for_selector('#gear button:nth-child(3)[aria-pressed=true]')
         assert not errors,errors
         print('touch' if phone else 'desktop','OK:',url,flush=True)
         ctx.close()
