@@ -1,0 +1,908 @@
+{
+  "stage": "H1",
+  "source_file": "ARC14.FCStd",
+  "source_sha256": "a2e9632649d3c9d32a5237e1891e58e0e84bc66669b12912bb8f4a43b7c4647e",
+  "freecad": "26.3.0",
+  "occ": "8.0.2",
+  "units": "mm",
+  "tolerance_mm3": 1e-05,
+  "step_roundtrip": {
+    "STEP/ARC14_H1.step": {
+      "solids": 20,
+      "valid": true,
+      "relative_volume_error": 2.0250459998059048e-07,
+      "sha256": "1c328f20252ad1155d68746ab7d05335dd07a0399dfb2392eed2c7fe677f92df"
+    },
+    "STEP/INSERT/M01_AB.step": {
+      "solids": 3,
+      "valid": true,
+      "relative_volume_error": 8.914267230823572e-10,
+      "sha256": "2ce28d152a812b90f56b2383bf1aa22ef07252cb27f323c93d8674a7b0674596"
+    },
+    "STEP/INSERT/M02_AB.step": {
+      "solids": 8,
+      "valid": true,
+      "relative_volume_error": 5.246845607986193e-08,
+      "sha256": "d324935b1e4987c64ac308bc2e2234dfacb6040881db4bdadeded12bdbca3e3b"
+    },
+    "STEP/INSERT/M03_AB.step": {
+      "solids": 6,
+      "valid": true,
+      "relative_volume_error": 1.3617246891962023e-10,
+      "sha256": "3862068feea5eae12d4043b74e075327914f3dee7c998a3a7c14e889510cba55"
+    },
+    "STEP/INSERT/M04_AB.step": {
+      "solids": 2,
+      "valid": true,
+      "relative_volume_error": 2.545327335569806e-10,
+      "sha256": "0f02af5204a4c294af7164b7f9a201679cd64120f63607712ef1959982ede573"
+    },
+    "STEP/INSERT/M05_AB.step": {
+      "solids": 2,
+      "valid": true,
+      "relative_volume_error": 4.856649526179334e-10,
+      "sha256": "e5fc3da4b9eed5bd03fbe775587dddabec66734121bc11de2deb3f7bd7864a89"
+    },
+    "STEP/INSERT/M06_AB.step": {
+      "solids": 2,
+      "valid": true,
+      "relative_volume_error": 1.253096048932595e-10,
+      "sha256": "118b3a57648f568fe95b1160938a076661ecd7de32f4365b7b864bf21add74b6"
+    },
+    "STEP/M01_TOOL.step": {
+      "solids": 56,
+      "valid": true,
+      "relative_volume_error": 4.961930515241029e-10,
+      "sha256": "983b699d04f84f4f500a035ad25fe1f7bda73bfe4a53f0c73f46b30204c7d686"
+    },
+    "STEP/M02_TOOL.step": {
+      "solids": 72,
+      "valid": true,
+      "relative_volume_error": 2.4636139156989508e-09,
+      "sha256": "a209daf9cab6025cdf8fccc0e8750ab20574110b2f283abd0e848777e1aa56d8"
+    },
+    "STEP/M03_TOOL.step": {
+      "solids": 66,
+      "valid": true,
+      "relative_volume_error": 7.967585189695025e-10,
+      "sha256": "c879729545d33570f4fc1d7ec1ea699e2cd70f8f8f3ec8718da599a1d4416e24"
+    },
+    "STEP/M04_TOOL.step": {
+      "solids": 53,
+      "valid": true,
+      "relative_volume_error": 1.3623948471936772e-11,
+      "sha256": "962cbc11db4777f6d0785b4aea03ebba72b37894c7f8fe71af4312e63f3578c9"
+    },
+    "STEP/M05_TOOL.step": {
+      "solids": 54,
+      "valid": true,
+      "relative_volume_error": 2.5178638875376252e-11,
+      "sha256": "b89bfbbac598f4ccf838dbd712d6b5392acde419b0112fcffda9fbbb6b765011"
+    },
+    "STEP/M06_TOOL.step": {
+      "solids": 60,
+      "valid": true,
+      "relative_volume_error": 1.708942631250742e-09,
+      "sha256": "46e29012e0ca1defe9968e72c8aa1a027b50248087c1cde89c1c2d6e399550db"
+    },
+    "STEP/SHOT/M01_SHOT.step": {
+      "solids": 1,
+      "valid": true,
+      "relative_volume_error": 5.205571752681393e-07,
+      "sha256": "5ec2d3aca9d516dab205efc8ddf5d9d8b536273f10ab7343f3d24610ca16bd9d"
+    },
+    "STEP/SHOT/M02_SHOT.step": {
+      "solids": 1,
+      "valid": true,
+      "relative_volume_error": 6.298389035104145e-06,
+      "sha256": "4b58496de0f980ffa7249e42a73cf01eaa3228f77709c246b84f8eaea81a51ca"
+    },
+    "STEP/SHOT/M03_SHOT.step": {
+      "solids": 1,
+      "valid": true,
+      "relative_volume_error": 1.2617257574408028e-06,
+      "sha256": "642718551a9e94d8e62e35b4544d882183ccfb5bf95d00b72edccf6d7e172294"
+    },
+    "STEP/SHOT/M04_SHOT.step": {
+      "solids": 1,
+      "valid": true,
+      "relative_volume_error": 2.2534476663879478e-07,
+      "sha256": "12ca189d5c78d8d166bc63424c2220979dff0db60e3247e5737dc9e688f41e1b"
+    },
+    "STEP/SHOT/M05_SHOT.step": {
+      "solids": 1,
+      "valid": true,
+      "relative_volume_error": 7.048859341135536e-07,
+      "sha256": "4f941dd55ca638ae593534187c8f1b2ed2fda2a2e1991fbdf7bb3cb3013dd868"
+    },
+    "STEP/SHOT/M06_SHOT.step": {
+      "solids": 1,
+      "valid": true,
+      "relative_volume_error": 9.041225557164974e-07,
+      "sha256": "d740d07991adada78b53fffcd377d2a4b50798c16ccdbe9e273cb74c1f91c072"
+    }
+  },
+  "native": {
+    "ARC14_H1.FCStd": {
+      "objects": 159,
+      "errors": 0,
+      "sha256": "3b9778bb339962f1394ae79f46a107b90b806a7875624646ffd4c451680ef22d"
+    },
+    "ARC14_TW_H1.FCStd": {
+      "objects": 560,
+      "errors": 0,
+      "sha256": "fdd74a113a8a09a1c182eb2e7f5cc7d1eca952f4383d77451ba7d1a3f8bcec8c"
+    }
+  },
+  "positions": {
+    "BASE": {
+      "closed": {
+        "pairs": 75,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 8,
+        "hits": []
+      }
+    },
+    "DFM": {
+      "自由调节": {
+        "pairs": 31,
+        "hits": []
+      },
+      "标准站立": {
+        "pairs": 31,
+        "hits": []
+      },
+      "挥手": {
+        "pairs": 27,
+        "hits": []
+      },
+      "坐姿": {
+        "pairs": 33,
+        "hits": []
+      },
+      "迈步": {
+        "pairs": 31,
+        "hits": []
+      },
+      "侧平举": {
+        "pairs": 25,
+        "hits": []
+      },
+      "装配分解": {
+        "pairs": 0,
+        "hits": []
+      }
+    },
+    "M01": {
+      "closed": {
+        "pairs": 56,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 8,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 3,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 16,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 16,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 15,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 12,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 12,
+        "hits": []
+      }
+    },
+    "M02": {
+      "closed": {
+        "pairs": 133,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 16,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 16,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 3,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 59,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 59,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 47,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 45,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 45,
+        "hits": []
+      }
+    },
+    "M03": {
+      "closed": {
+        "pairs": 103,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 12,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 12,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 3,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 43,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 43,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 35,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 33,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 33,
+        "hits": []
+      }
+    },
+    "M04": {
+      "closed": {
+        "pairs": 38,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 3,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 8,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 6,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 6,
+        "hits": []
+      }
+    },
+    "M05": {
+      "closed": {
+        "pairs": 43,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 3,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 11,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 11,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 11,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 9,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 9,
+        "hits": []
+      }
+    },
+    "M06": {
+      "closed": {
+        "pairs": 73,
+        "hits": []
+      },
+      "open0.25": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open1.5": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open4.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open8.0": {
+        "pairs": 4,
+        "hits": []
+      },
+      "open27.0": {
+        "pairs": 3,
+        "hits": []
+      },
+      "open53.0": {
+        "pairs": 0,
+        "hits": []
+      },
+      "open84": {
+        "pairs": 0,
+        "hits": []
+      },
+      "lift0.25": {
+        "pairs": 29,
+        "hits": []
+      },
+      "lift1.5": {
+        "pairs": 29,
+        "hits": []
+      },
+      "lift4.0": {
+        "pairs": 29,
+        "hits": []
+      },
+      "lift8.0": {
+        "pairs": 27,
+        "hits": []
+      },
+      "lift12": {
+        "pairs": 27,
+        "hits": []
+      }
+    }
+  },
+  "notes": "Only discrete rigid positions. The four M02 ball inserts require elastic release outside the tool.",
+  "bench_removal": {
+    "M01C02": {
+      "direction": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    },
+    "M02C01": {
+      "direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.38732599,
+        "0.5": 0.7552239,
+        "0.75": 1.0843405,
+        "1": 1.35547479,
+        "1.5": 1.64832375,
+        "2": 1.63700685,
+        "2.5": 1.12576296,
+        "3": 0.37401866,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 1.64832375
+    },
+    "M02C02": {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.38732599,
+        "0.5": 0.7552239,
+        "0.75": 1.0843405,
+        "1": 1.35547479,
+        "1.5": 1.64832375,
+        "2": 1.63700685,
+        "2.5": 1.12576296,
+        "3": 0.37401866,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 1.64832375
+    },
+    "M02C03": {
+      "direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.52034128,
+        "0.5": 1.0170723,
+        "0.75": 1.46659038,
+        "1": 1.84531383,
+        "1.5": 2.28649473,
+        "2": 2.02883377,
+        "2.5": 1.23329087,
+        "3": 0.38635297,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 2.28649473
+    },
+    "M02C04": {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.52034128,
+        "0.5": 1.0170723,
+        "0.75": 1.46659038,
+        "1": 1.84531383,
+        "1.5": 2.28649471,
+        "2": 2.02883386,
+        "2.5": 1.2332905,
+        "3": 0.38635176,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 2.28649471
+    },
+    "M02C05": {
+      "direction": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    },
+    "M02C06": {
+      "direction": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    },
+    "M03C01": {
+      "direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    },
+    "M03C02": {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    },
+    "M03C03": {
+      "direction": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    },
+    "M03C04": {
+      "direction": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "mm3": {
+        "0": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "2.5": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "6": 0.0,
+        "8": 0.0,
+        "10": 0.0
+      },
+      "peak": 0.0
+    }
+  },
+  "neck": {
+    "external_head": "user-supplied standard head; no head cavity or adapter",
+    "seating_z": 28.95,
+    "pin_height": 5.7,
+    "span": 5.0,
+    "minor": 4.64,
+    "slot": 1.0,
+    "assembly_swept_envelope": {
+      "自由调节": {
+        "nearest_limb": "UpperArmR",
+        "clearance_mm": 2.6586
+      },
+      "标准站立": {
+        "nearest_limb": "UpperArmR",
+        "clearance_mm": 2.802
+      },
+      "挥手": {
+        "nearest_limb": "UpperArmR",
+        "clearance_mm": 2.6459
+      },
+      "坐姿": {
+        "nearest_limb": "UpperArmR",
+        "clearance_mm": 2.6302
+      },
+      "迈步": {
+        "nearest_limb": "UpperArmL",
+        "clearance_mm": 2.519
+      },
+      "侧平举": {
+        "nearest_limb": "UpperArmL",
+        "clearance_mm": 2.5211
+      }
+    },
+    "test_bores": [
+      {
+        "assumed_round_bore": 4.8,
+        "closure_per_side": 0.1,
+        "rigid_contact_mm3": 0.6774887
+      },
+      {
+        "assumed_round_bore": 4.85,
+        "closure_per_side": 0.075,
+        "rigid_contact_mm3": 0.3723205
+      },
+      {
+        "assumed_round_bore": 4.9,
+        "closure_per_side": 0.05,
+        "rigid_contact_mm3": 0.1688824
+      },
+      {
+        "assumed_round_bore": 4.96,
+        "closure_per_side": 0.02,
+        "rigid_contact_mm3": 0.0332464
+      },
+      {
+        "assumed_round_bore": 4.98,
+        "closure_per_side": 0.01,
+        "rigid_contact_mm3": 0.0106921
+      },
+      {
+        "assumed_round_bore": 5.0,
+        "closure_per_side": 0.0,
+        "rigid_contact_mm3": 0.0
+      }
+    ],
+    "print_variants": [
+      {
+        "dots": 1,
+        "design_span": 4.8,
+        "h1_stl": 4.79888,
+        "print_retrofit_stl": 4.79948
+      },
+      {
+        "dots": 2,
+        "design_span": 4.84,
+        "h1_stl": 4.83991,
+        "print_retrofit_stl": 4.83744
+      },
+      {
+        "dots": 3,
+        "design_span": 4.88,
+        "h1_stl": 4.87999,
+        "print_retrofit_stl": 4.87945
+      },
+      {
+        "dots": 4,
+        "design_span": 4.92,
+        "h1_stl": 4.91998,
+        "print_retrofit_stl": 4.91958
+      },
+      {
+        "dots": 5,
+        "design_span": 4.96,
+        "h1_stl": 4.95986,
+        "print_retrofit_stl": 4.95995
+      },
+      {
+        "dots": 6,
+        "design_span": 5.0,
+        "h1_stl": 4.99964,
+        "print_retrofit_stl": 4.9999
+      }
+    ],
+    "scope": "Rigid envelope and interference budget only; no physical fit, torque or life test."
+  }
+}

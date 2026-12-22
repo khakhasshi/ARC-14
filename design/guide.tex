@@ -1,0 +1,166 @@
+% Compile twice with XeLaTeX in .arc_work. Artwork: studio.py.
+\documentclass[10pt]{article}
+\usepackage[paperwidth=297mm,paperheight=210mm,margin=0mm]{geometry}
+\usepackage{fontspec,xeCJK,tikz,graphicx}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={弧点 ARC-14｜接口与装配},pdfsubject={可动积木素体},pdfauthor={JIANGJINGZHE 江景哲}}
+\setmainfont{Avenir Next}[BoldFont=AvenirNext-Bold]
+\setCJKmainfont{HiraginoSansGB-W3}[BoldFont=HiraginoSansGB-W6]
+\graphicspath{{.arc_work/}}
+\pagestyle{empty}
+\parindent=0pt
+\definecolor{ink}{HTML}{16343E}
+\definecolor{sea}{HTML}{087779}
+\definecolor{sub}{HTML}{506970}
+\definecolor{line}{HTML}{B5C9C9}
+\definecolor{faint}{HTML}{ECF3F2}
+\definecolor{warm}{HTML}{EE943F}
+\definecolor{ghost}{HTML}{F5F8F7}
+\newcommand{\sfont}[1]{\fontsize{#1}{#1}\selectfont}
+\tikzset{every node/.style={inner sep=0,outer sep=0,text=ink},
+  thinrule/.style={line width=0.35pt,draw=line},
+  labeltext/.style={font=\sfont{9.5},anchor=west},
+  note/.style={font=\sfont{8.4},anchor=west,text=sub},
+  head/.style={font=\sfont{12.5}\bfseries,anchor=west},
+  big/.style={font=\sfont{19}\bfseries,anchor=west},
+  measure/.style={draw=sea,line width=.5pt,{Stealth[length=1.25mm,width=.85mm]}-{Stealth[length=1.25mm,width=.85mm]}},
+  witness/.style={draw=sea,line width=.32pt},
+  num/.style={font=\sfont{9.5}\bfseries,text=sea,fill=white,inner sep=1mm},
+  ball/.style={circle,fill=ink,text=white,inner sep=0pt,minimum size=6.6mm,font=\sfont{8}\bfseries}}
+\newcommand{\header}[2]{%
+  \fill[sea] (14,9) rectangle (16,22);
+  \node[anchor=west,font=\sfont{24}\bfseries] at (20,15.5) {ARC-14};
+  \node[anchor=west,font=\sfont{20}\bfseries] at (60,15.5) {弧点};
+  \draw[thinrule] (81,11) -- (81,20);
+  \node[anchor=west,font=\sfont{12.5},text=sub] at (86.5,15.5) {可动积木素体};
+  \node[anchor=east,font=\sfont{14}\bfseries] at (258,15.5) {#2};
+  \node[anchor=east,font=\sfont{11}\bfseries,text=sea] at (283,15.5) {#1\, /\, 02};
+  \draw[thinrule] (14,27.5) -- (283,27.5);
+  \draw[thinrule] (14,194) -- (283,194);
+  \node[note] at (14,200) {ARC14.FCStd\quad /\quad FreeCAD 26.3\qquad 尺寸单位：mm};
+  \node[anchor=east,font=\sfont{8.4},text=sub] at (283,200) {数字装配已检查，实际松紧请用试片确认。};}
+\newcommand{\labelcount}[4]{%
+  \node[font=\sfont{9.5}\bfseries,anchor=west,text=sea] at (#1,#2) {#3};
+  \node[labeltext] at ({#1+9},#2) {#4};}
+\newcommand{\keyline}[5]{%
+  \draw[witness] (#1,#2) -- (#3,#4);
+  \fill[sea] (#1,#2) circle[radius=.54mm];
+  \node[ball] at (#3,#4) {#5};}
+\newcommand{\tagrow}[5]{%
+  \node[note] at (212,#1) {#2};
+  \node[font=\sfont{8.7}] at (245,#1) {#3};
+  \node[font=\sfont{8.7}\bfseries,text=sea] at (261,#1) {#4};
+  \node[font=\sfont{8.7}] at (277,#1) {#5};}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]
+ \header{01}{比例与接口}
+ \node[anchor=north west] at (14,34.5) {\includegraphics[width=100mm]{hero.png}};
+ \node[head] at (122,37.2) {标准站立};
+ \node[note,anchor=east] at (204,37.2) {正视\quad /\quad 侧视};
+ \node at (151,85.4) {\includegraphics[width=54mm,height=79.2mm]{front.png}};
+ \node at (192,85.4) {\includegraphics[width=25.2mm,height=79.2mm]{side.png}};
+ \draw[witness] (119.6,49.22) -- (145,49.22) (119.6,121.58) -- (136,121.58);
+ \draw[measure] (121.7,49.22) -- (121.7,121.58) node[num,midway,rotate=90] {40.20};
+ \draw[witness] (143.8,122.8)--(143.8,131) (158.2,122.8)--(158.2,131);
+ \draw[measure] (143.8,129)--(158.2,129) node[num,midway] {8.00};
+ \draw[witness] (183.38,122.8)--(183.38,131) (198.53,122.8)--(198.53,131);
+ \draw[measure] (183.38,129)--(198.53,129) node[num,midway] {8.42};
+ \node[font=\sfont{8.5},text=sub] at (151,135.2) {脚底孔距};
+ \node[font=\sfont{8.5},text=sub] at (191,135.2) {脚掌长};
+ \fill[faint] (122,141.5) rectangle (204,151.2);
+ \node[font=\sfont{9.5}\bfseries,text=sea] at (163,146.35) {14 个关节\qquad 18 个角度\qquad 21 件};
+ \draw[thinrule] (210.5,34.5)--(210.5,151.2);
+ \node[head] at (217,37.2) {积木接口};
+ \node at (230.7,60.2) {\includegraphics[width=32mm]{head.png}};
+ \node[head] at (248.5,53.3) {头顶凸点};
+ \node[labeltext] at (248.5,61.2) {Ø4.80 × 1.80};
+ \node[note] at (248.5,68) {中心孔 Ø3.20};
+ \draw[thinrule] (217,78.2)--(283,78.2);
+ \node at (230.7,96) {\includegraphics[width=32mm]{clip.png}};
+ \node[head] at (248.5,89.2) {旋转手夹};
+ \node[labeltext] at (248.5,97.1) {匹配 Ø3.18 杆};
+ \node[note] at (248.5,103.9) {握孔 Ø3.20};
+ \draw[thinrule] (217,114.3)--(283,114.3);
+ \node at (230.7,132.1) {\includegraphics[width=32mm]{feet.png}};
+ \node[head] at (248.5,125.3) {脚底扣孔};
+ \node[labeltext] at (248.5,133.2) {Ø4.86，深 1.98};
+ \node[note] at (248.5,140) {双脚对齐相邻凸点};
+ \draw[thinrule] (14,158)--(283,158);
+ \node[head] at (14,166) {在 FreeCAD 中摆姿势};
+ \node[labeltext] at (14,175.5) {选中「01 动作控制」，打开「数据」面板。};
+ \node[labeltext] at (14,183.2) {在「姿势」里切换挥手、坐姿、迈步或侧平举。};
+ \node[head] at (109,166) {自由调节};
+ \node[labeltext] at (109,175.5) {颈、腰、腕可旋转；两肩和两髋可前摆、外展。};
+ \node[labeltext] at (109,183.2) {肘、膝可屈曲 90°，踝可抬起或压低脚尖。};
+ \node[head] at (209.5,166) {分解与复位};
+ \node[labeltext] at (209.5,175.5) {选「装配分解」，先按 V 再按 F 适配视图。};
+ \node[labeltext] at (209.5,183.2) {切回「标准站立」即可回到零位。};
+\end{tikzpicture}
+\newpage\null
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]
+ \header{02}{拆件与试配}
+ \fill[ghost] (14,33.0) rectangle (151.5,189);
+ \begin{scope}[shift={(14.75,33)},x=0.125926mm,y=-0.125926mm]
+  \draw[dashed,draw=sea!60,line width=.45pt,dash pattern=on 1mm off .8mm]
+     (540,244)--(540,313) (540,527)--(540,603)
+     (236,417)--(395,431) (689,450)--(847,464)
+     (236,499)--(236,806) (854,555)--(854,828)
+     (114,587)--(232,597) (856,652)--(991,664)
+     (374,740)--(490,749) (590,757)--(725,770)
+     (378,808)--(378,1122) (706,837)--(706,1149)
+     (268,900)--(378,911) (706,935)--(834,946)
+     (257,1068)--(378,1079) (706,1104)--(813,1114);
+  \node[anchor=north west] at (0,0) {\includegraphics[width=136mm]{exploded.png}};
+  \keyline{632}{138}{724}{104}{01}
+  \keyline{597}{404}{694}{343}{02}
+  \keyline{474}{653}{405}{600}{03}
+  \keyline{895}{457}{981}{399}{04}
+  \keyline{879}{714}{986}{753}{05}
+  \keyline{889}{844}{987}{876}{06}
+  \keyline{351}{706}{325}{620}{07}
+  \keyline{405}{963}{492}{933}{08}
+  \keyline{419}{1144}{510}{1175}{09}
+  \keyline{113}{589}{77}{502}{10}
+  \keyline{225}{895}{141}{933}{11}
+  \keyline{219}{1065}{130}{1120}{12}
+ \end{scope}
+ \node[head] at (160,36.8) {零件表};
+ \node[note,anchor=east] at (283,36.8) {12 种\quad /\quad 21 件，左右共用};
+ \draw[thinrule] (160,42)--(283,42);
+ \foreach \k/\s/\n/\y in {01/空白头壳/1/47,02/胸腔／肩球/1/54.5,03/骨盆／髋球/1/62,04/上臂/2/69.5,05/前臂/2/77,06/手夹/2/84.5}{
+  \labelcount{160}{\y}{\k}{\s}
+  \node[note,anchor=east] at (214,\y) {×\n};}
+ \foreach \k/\s/\y in {07/大腿/47,08/小腿/54.5,09/脚掌/62,10/肘销\enspace 6.33/69.5,11/膝销\enspace 7.01/77,12/踝销\enspace 6.69/84.5}{
+  \labelcount{227}{\y}{\k}{\s}
+  \node[note,anchor=east] at (283,\y) {×2};}
+ \draw[thinrule] (220.5,45)--(220.5,87.2);
+ \draw[thinrule] (160,90)--(283,90);
+ \node[head] at (160,98) {装配顺序};
+ \node[note,anchor=east] at (283,98) {销长含圆帽和开槽尾端};
+ \labelcount{160}{107}{A}{脚掌装入小腿，小腿装入大腿；依次穿踝销和膝销。}
+ \labelcount{160}{115}{B}{前臂接上臂，装肘销。销帽统一朝外，再插入手夹。}
+ \labelcount{160}{123}{C}{球窝朝内、肩槽朝上。接双腿与腰柱，再装双臂和头壳。}
+ \draw[thinrule] (160,130)--(283,130);
+ \node[head] at (160,138) {试片 \quad 00\_FitCard.stl};
+ \node[note,anchor=east] at (283,138) {按毫米原尺寸打印};
+ \begin{scope}[shift={(162,151)},x=1.74mm,y=-1.74mm]
+  \filldraw[fill=faint,draw=sea,line width=.7pt,rounded corners=0.8mm] (0,0)--(23.8,0)--(23.8,14)--(2.9,14)--(0,11.1)--cycle;
+  \foreach \x in {3.9,11.9,19.9}{
+   \fill[sea!80] (\x,4.05) circle[radius=4.17mm];
+   \draw[draw=white,line width=.47pt] (\x,4.05) circle[radius=3.23mm];
+   \filldraw[fill=white,draw=sea,line width=.65pt] ({\x-1.36},10.35) circle[radius=2.78mm];
+   \filldraw[fill=white,draw=sea,line width=.65pt] ({\x+1.89},10.35) circle[radius=1.43mm];}
+  \draw[draw=warm,line width=1.7pt] (0,11.1)--(2.9,14);
+ \end{scope}
+ \node[note,anchor=west] at (162,180.5) {切角在左下，凸点朝上};
+ \fill[faint] (253.7,144.2) rectangle (268.3,177.7);
+ \tagrow{147.6}{直径}{左}{默认}{右}
+ \tagrow{154.3}{凸点}{4.75}{4.80}{4.85}
+ \tagrow{161.0}{背面底孔}{4.80}{4.86}{4.92}
+ \tagrow{167.7}{大孔／杆}{3.14}{3.20}{3.26}
+ \tagrow{174.4}{小孔／销}{1.60}{1.66}{1.72}
+ \node[note] at (160,187.5) {试好后在「02 接口尺寸」中填写直径，再导出相应零件。};
+\end{tikzpicture}
+\end{document}

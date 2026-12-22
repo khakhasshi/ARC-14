@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.FCMacro text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.FCStd binary
+*.blend binary
+*.3mf binary
+*.stl binary
+*.png binary
+*.xlsx binary
+*.pdf binary
+*.step -text -diff linguist-generated
+*.dxf -text -diff linguist-generated

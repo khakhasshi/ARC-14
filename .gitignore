@@ -1,0 +1,12 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+*.FCStd[0-9]*
+*.FCBak
+*.blend[0-9]*
+.arc_work/
+.tw_build/
+.dcu_build/
+/*.zip
+/dist/

@@ -1,0 +1,16 @@
+"""Run from FreeCAD's Macro menu to build a new, unsaved ARC-14 assembly."""
+import os
+import sys
+import importlib
+import FreeCAD as App
+
+_dir = os.path.dirname(os.path.realpath(__file__))
+if _dir not in sys.path:
+    sys.path.insert(0, _dir)
+import arc_parts
+import arc_document
+importlib.reload(arc_parts)
+importlib.reload(arc_document)
+_arc_document, _pose, _fit, _parts = arc_document.build()
+arc_document.camera(_arc_document)
+App.Console.PrintMessage('ARC-14：在「动作控制」的「数据」页选择姿势。\n')
