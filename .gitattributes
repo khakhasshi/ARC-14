@@ -12,3 +12,6 @@
 *.pdf binary
 *.step -text -diff linguist-generated
 *.dxf -text -diff linguist-generated
+docs/assets/*.bin binary
+docs/assets/*.webp binary
+docs/app.js linguist-generated -diff

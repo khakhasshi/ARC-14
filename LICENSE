@@ -8,7 +8,8 @@ its category, not the entire repository. All three permit commercial use.
 
    The figure, accessories, moulds, fit samples, CAD assemblies and
    manufacturing data (.FCStd, .step, .dxf, .stl, .3mf, .xlsx and
-   validation.json) are Covered Source under the CERN Open Hardware
+   validation.json, plus the web mesh files in docs/assets/*.bin)
+   are Covered Source under the CERN Open Hardware
    Licence Version 2 - Strongly Reciprocal.
    See LICENSES/CERN-OHL-S-2.0.txt, especially sections 3 and 4.
    When conveying a Product, supply each recipient with the Complete
@@ -18,7 +19,8 @@ its category, not the entire repository. All three permit commercial use.
 
 2. Software — GPL-3.0-only
 
-   All Python scripts and FreeCAD macros (.py, .FCMacro) are free
+   Original scripts, macros and web code (.py, .FCMacro, .js, .html,
+   .css) are free
    software: you can redistribute them and/or modify them under the
    terms of the GNU General Public License as published by the Free
    Software Foundation, version 3 only. See LICENSES/GPL-3.0-only.txt.
@@ -26,11 +28,14 @@ its category, not the entire repository. All three permit commercial use.
 3. Documentation and artwork — CC-BY-SA-4.0
 
    Original guides, text, figures, renders and Blender presentation
-   scenes (.md, .tex, .pdf, .png, .blend) are licensed under Creative
+   scenes (.md, .tex, .pdf, .png, .webp, .svg, .blend) are licensed under Creative
    Commons Attribution-ShareAlike 4.0 International.
    See LICENSES/CC-BY-SA-4.0.txt.
    Attribution: ARC-14 by JIANGJINGZHE 江景哲, source URL above.
    Include the licence link and indicate changes when sharing adaptations.
+
+The bundled Three.js and Lucide components of docs/app.js retain their
+own licences; see docs/assets/three-LICENSE.txt and lucide-LICENSE.txt.
 
 The licences do not grant rights to third-party trademarks, external
 references or software dependencies. The licence texts retain their

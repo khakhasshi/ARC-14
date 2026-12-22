@@ -6,7 +6,9 @@
 
 Open hardware articulated minifigure with editable FreeCAD models, print files, tooling studies and a Blender scene. Dimensions are in millimetres.
 
-[下载 v0.1.0](https://github.com/khakhasshi/ARC-14/releases/tag/v0.1.0) · [中文使用说明](./使用说明.md) · [装配图 PDF](./ARC14_装配指南.pdf) · [开源许可](./LICENSE)
+**[在线玩 3D 人仔 ↗](https://khakhasshi.github.io/ARC-14/)** · [下载 v0.1.0](https://github.com/khakhasshi/ARC-14/releases/tag/v0.1.0) · [中文使用说明](./使用说明.md) · [装配图 PDF](./ARC14_装配指南.pdf) · [开源许可](./LICENSE)
+
+在浏览器里拖动旋转、点选身体部位调角度。点击左上角色名下的色块可以改色，点击「分享姿势」即可复制包含造型、关节角度、配色和视角的链接。[网页源码与构建方法](./web/README.md)
 
 ![ARC-14 素体挥手、迈步和坐姿](./ARC14.png)
 

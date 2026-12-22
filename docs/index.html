@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ec">
+  <meta name="author" content="JIANGJINGZHE 江景哲">
+  <meta name="description" content="在线玩 ARC-14 可动积木人仔。转动 3D 模型、切换造型、调整 14 个关节，分享你的姿势。">
+  <meta property="og:image" content="https://raw.githubusercontent.com/khakhasshi/ARC-14/main/DCU/ARC14_DCU.png">
+  <title>ARC-14 · 人仔工坊</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" href="./assets/dcu.bin" as="fetch" crossorigin>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><img src="./assets/mark.svg" width="47" height="47" alt=""><b>ARC-14</b><span>人仔工坊</span></div>
+      <nav>
+        <button id="share" aria-label="分享姿势" title="复制分享链接"><i data-icon="Share2"></i><span>分享姿势</span></button>
+        <a href="https://github.com/khakhasshi/ARC-14" target="_blank" rel="noopener" aria-label="GitHub 仓库"><i data-icon="Github"></i><span>GitHub</span></a>
+        <a class="download" href="https://github.com/khakhasshi/ARC-14/releases/latest" target="_blank" rel="noopener" aria-label="下载模型"><i data-icon="Download"></i><span>下载模型</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="stage" aria-label="3D 预览">
+      <div class="id-card">
+        <div class="serial"><span id="index">FIG. 02</span><em></em></div>
+        <h1 id="name">沙漠迷彩</h1>
+        <div class="swatches" id="swatches" aria-label="自定义配色"></div>
+      </div>
+      <div class="viewport">
+        <canvas tabindex="0" aria-label="可动人仔，拖动或方向键旋转，滚轮或加减键缩放，点选部位调节关节"></canvas>
+        <div id="loading" role="status">正在组装人仔…</div>
+        <noscript>请启用 JavaScript 以使用 3D 人仔工坊。</noscript>
+      </div>
+      <div class="view-tools">
+        <div class="hint"><i data-icon="Orbit"></i>拖动旋转<span>·</span><b id="zoomHint">滚轮缩放</b><span>·</span>点选部位调节</div>
+        <div class="dock">
+          <button id="minus" aria-label="缩小" title="缩小"><i data-icon="Minus"></i></button>
+          <button id="plus" aria-label="放大" title="放大"><i data-icon="Plus"></i></button>
+          <hr>
+          <button id="spin" aria-pressed="false" aria-label="自动旋转" title="自动旋转"><i data-icon="Rotate3d"></i></button>
+          <button id="home" aria-label="视角复位" title="视角复位"><i data-icon="Scan"></i></button>
+          <hr>
+          <button id="photo" aria-label="保存图片" title="保存透明背景图片"><i data-icon="Camera"></i></button>
+          <button id="expand" aria-label="放大工作区" title="放大工作区"><i data-icon="Maximize"></i></button>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="人仔控制面板">
+      <section>
+        <div class="heading">
+          <h2><i data-icon="Shirt"></i>选择造型</h2>
+          <button id="reset"><i data-icon="RotateCcw"></i>重置</button>
+        </div>
+        <div class="tiles looks" id="looks"></div>
+      </section>
+      <div class="rule"></div>
+      <section id="presets">
+        <h2><i data-icon="PersonStanding"></i>动作预设</h2>
+        <div class="tiles poses" id="poses"></div>
+      </section>
+      <section id="manual" hidden>
+        <div class="heading">
+          <h2><i data-icon="SlidersHorizontal"></i>关节微调</h2>
+          <button id="zero">部位归零</button>
+        </div>
+        <div id="tabs"></div>
+        <div id="sliders"></div>
+      </section>
+      <div class="actions">
+        <button id="adjust"><i data-icon="SlidersHorizontal"></i>关节微调<i data-icon="ChevronRight"></i></button>
+        <button id="shuffle"><i data-icon="Dices"></i>随机姿势</button>
+      </div>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 <a href="https://github.com/khakhasshi" target="_blank" rel="noopener">JIANGJINGZHE 江景哲</a></span>
+    <a href="https://github.com/khakhasshi/ARC-14/blob/main/LICENSE" target="_blank" rel="noopener">开源许可 <i data-icon="ArrowUpRight"></i></a>
+  </footer>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>

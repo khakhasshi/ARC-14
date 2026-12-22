@@ -10,3 +10,5 @@ __pycache__/
 .dcu_build/
 /*.zip
 /dist/
+web/node_modules/
+web/.work/
