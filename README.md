@@ -2,7 +2,7 @@
 
 **设计与开发：JIANGJINGZHE 江景哲** · [@khakhasshi](https://github.com/khakhasshi)
 
-**14 个关节，18 个角度参数。** 用 FreeCAD 调整姿势、修改零件，或从打印盘开始做一套实物。仓库还收录了两版注塑模具研究、两款手持道具和三色沙漠迷彩造型。
+**14 个关节，18 个角度参数。** 用 FreeCAD 调整姿势、修改零件，或从打印盘开始做一套实物。仓库还收录了两版注塑模具研究、八款手持道具和三色沙漠迷彩造型。
 
 Open hardware articulated minifigure with editable FreeCAD models, print files, tooling studies and a Blender scene. Dimensions are in millimetres.
 
@@ -34,15 +34,23 @@ Open hardware articulated minifigure with editable FreeCAD models, print files, 
 
 选择坐姿会自动显示包扎和折凳。展示头、服饰与迷彩用于外观评估，未纳入模具。
 
-### 35 mm 手持道具
+### 微缩道具 · 八款
+
+**[打开在线武器库](https://khakhasshi.github.io/ARC-14/#arsenal)** · [浏览全部模型和 STL](./Arsenal/README.md)
+
+| [沙狐 SL-16](https://khakhasshi.github.io/ARC-14/#SL16) | [雨燕 PD-25](https://khakhasshi.github.io/ARC-14/#PD25) | [赤木 SG-32](https://khakhasshi.github.io/ARC-14/#SG32) |
+| --- | --- | --- |
+| ![沙狐](./docs/assets/SL16.webp) | ![雨燕](./docs/assets/PD25.webp) | ![赤木](./docs/assets/SG32.webp) |
+| [雪隼 LR-39](https://khakhasshi.github.io/ARC-14/#LR39) | [岩犀 MG-36](https://khakhasshi.github.io/ARC-14/#MG36) | [极光 PX-29](https://khakhasshi.github.io/ARC-14/#PX29) |
+| ![雪隼](./docs/assets/LR39.webp) | ![岩犀](./docs/assets/MG36.webp) | ![极光](./docs/assets/PX29.webp) |
 
 | [BK-35](./BK35/) | [GC-35](./GC35/) |
 | --- | --- |
 | ![BK-35 单件和装配](./BK35/Preview.png) | ![GC-35 单件和装配](./GC35/Preview.png) |
 
-两款均为实心微缩塑胶道具，握柱直径 3.18 mm。各目录含单件和随手腕移动的装配模型。
+所有道具均为实心微缩塑胶模型，握柱直径 3.18 mm。两款初版另含随手腕移动的装配模型。
 
-在线试摆：[装备 BK-35](https://khakhasshi.github.io/ARC-14/#BK35) · [装备 GC-35](https://khakhasshi.github.io/ARC-14/#GC35)。在「武器」栏切换道具或选择「空手」卸下。分享链接会保留道具和姿势。
+在线试摆：[装备 BK-35](https://khakhasshi.github.io/ARC-14/#BK35) · [装备 GC-35](https://khakhasshi.github.io/ARC-14/#GC35)。在「武器库」切换道具或选择「空手」卸下。分享链接会保留道具和姿势。
 
 ### 注塑模具研究
 

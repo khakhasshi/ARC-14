@@ -1,11 +1,13 @@
 """Exercise the public UI in desktop and touch layouts. Pass a deployed URL or use localhost."""
 import sys
+import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8652/'
 out = Path(__file__).resolve().parent/'.work'
 out.mkdir(exist_ok=True)
+codes = ['',*json.loads((out.parents[1]/'design'/'gear.json').read_text())]
 
 
 def settle(page):
@@ -29,12 +31,29 @@ with sync_playwright() as pw:
         assert page.evaluate('document.body.scrollWidth <= innerWidth')
         assert page.locator('canvas').bounding_box()['height']>180
         gear = page.locator('#gear button')
+        page.click('#browse')
+        assert gear.count()==len(codes)
         assert gear.first.get_attribute('aria-pressed')=='true'
-        for i in (1,2):
+        for i,code in enumerate(codes[1:],1):
             gear.nth(i).click()
             page.wait_for_selector(f'#gear button:nth-child({i+1})[aria-pressed=true]')
             settle(page)
+            assert gear.nth(i).get_attribute('data-code')==code
+            assert page.locator('#current').inner_text()==code[:2]+'-'+code[2:]
+            assert page.evaluate('document.body.scrollWidth <= innerWidth')
             page.screenshot(path=out/f'gear-{i}-{phone}.png',full_page=True)
+        page.click('#roll')
+        page.wait_for_selector('#gear button:not(:first-child):not(:last-child)[aria-pressed=true]')
+        page.click('#done')
+        page.click('#current')
+        gear.first.click()
+        page.keyboard.press('Escape')
+        page.click('#previous')
+        assert gear.last.get_attribute('aria-pressed')=='true'
+        page.click('#next')
+        assert gear.first.get_attribute('aria-pressed')=='true'
+        page.click('#next')
+        page.click('#next')
         for i in (0,2,1):
             page.locator('#looks button').nth(i).click()
             page.wait_for_selector(f'#looks button:nth-child({i+1})[aria-pressed=true]')
@@ -48,8 +67,8 @@ with sync_playwright() as pw:
         page.click('#reset')
         settle(page)
         assert gear.first.get_attribute('aria-pressed')=='true'
-        gear.nth(1).click()
-        page.wait_for_selector('#gear button:nth-child(2)[aria-pressed=true]')
+        page.click('#next')
+        page.wait_for_selector('#gear button:nth-child(2)[aria-pressed=true]',state='attached')
         settle(page)
         page.locator('canvas').click()
         assert page.is_visible('#manual')
@@ -82,10 +101,11 @@ with sync_playwright() as pw:
             page.click('#photo')
         assert download.value.path().stat().st_size>10000
         assert 'BK35' in download.value.suggested_filename
-        gear.first.click()
+        page.click('#previous')
         assert gear.first.get_attribute('aria-pressed')=='true'
-        page.goto(url+'#GC35')
-        page.wait_for_selector('#gear button:nth-child(3)[aria-pressed=true]')
+        for code in ('GC35','PX29'):
+            page.goto(url+'#'+code)
+            page.wait_for_selector(f'#gear button[data-code="{code}"][aria-pressed=true]',state='attached')
         assert not errors,errors
         print('touch' if phone else 'desktop','OK:',url,flush=True)
         ctx.close()

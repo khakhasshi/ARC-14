@@ -9,9 +9,9 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/khakhasshi/ARC-14/main/DCU/ARC14_DCU.png">
   <title>ARC-14 · 人仔工坊</title>
   <link rel="icon" href="./assets/mark.svg">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <link rel="preload" href="./assets/dcu.bin" as="fetch" crossorigin>
-  <script src="./app.js?v=2" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </head>
 <body>
   <header>
@@ -50,7 +50,7 @@
         </div>
       </div>
     </section>
-    <aside aria-label="人仔控制面板">
+    <aside id="controls" aria-label="人仔控制面板">
       <section>
         <div class="heading">
           <h2><i data-icon="Shirt"></i>选择造型</h2>
@@ -59,11 +59,11 @@
         <div class="tiles looks" id="looks"></div>
       </section>
       <section class="equipment">
-        <h2 id="gear-title">武器</h2>
-        <div id="gear" role="group" aria-labelledby="gear-title">
-          <button aria-pressed="true"><i data-icon="Hand"></i>空手</button>
-          <button aria-pressed="false"><img src="./assets/BK35.webp" alt="">BK-35</button>
-          <button aria-pressed="false"><img src="./assets/GC35.webp" alt="">GC-35</button>
+        <button id="browse" aria-controls="library"><i data-icon="LayoutGrid"></i>武器库</button>
+        <div class="quick">
+          <button id="previous" aria-label="上一款武器"><i data-icon="ChevronLeft"></i></button>
+          <button id="current" aria-controls="library" title="打开武器库"></button>
+          <button id="next" aria-label="下一款武器"><i data-icon="ChevronRight"></i></button>
         </div>
       </section>
       <section id="presets">
@@ -81,6 +81,18 @@
       <div class="actions">
         <button id="adjust"><i data-icon="SlidersHorizontal"></i>关节微调<i data-icon="ChevronRight"></i></button>
         <button id="shuffle"><i data-icon="Dices"></i>随机姿势</button>
+      </div>
+    </aside>
+    <aside id="library" aria-label="武器库" hidden>
+      <div class="heading">
+        <h2><i data-icon="LayoutGrid"></i>武器库 <small id="count"></small></h2>
+        <a class="files" href="https://github.com/khakhasshi/ARC-14/tree/main/Arsenal" target="_blank" rel="noopener"><i data-icon="Download"></i>模型文件</a>
+        <button id="close" aria-label="关闭武器库"><i data-icon="X"></i></button>
+      </div>
+      <div id="gear" class="tiles" role="group" aria-label="右手道具"></div>
+      <div class="actions">
+        <button id="roll"><i data-icon="Dices"></i>随机武器</button>
+        <button id="done"><i data-icon="Check"></i>完成搭配</button>
       </div>
     </aside>
   </main>

@@ -13,6 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'design'))
 import arc_document as rig
+import arc_parts as parts
 
 
 def mesh_data(obj, data):
@@ -41,18 +42,26 @@ def save(name, data, frames, parts, poses):
 
 
 def props():
-    data, parts, poses = {}, [], {}
-    for code in ('BK35','GC35'):
-        doc = App.openDocument(str(ROOT / code / f'ARC14_{code}.FCStd'))
-        doc.recompute()
+    data, models, poses = {}, [], {}
+    catalog = json.loads((ROOT / 'design/gear.json').read_text())
+    for code, info in catalog.items():
+        native = ROOT / 'Arsenal' / f'{code}.FCStd'
+        standalone = native.exists()
+        doc = App.openDocument(str(native if standalone else ROOT / code / f'ARC14_{code}.FCStd'))
         obj = doc.getObject('Mini'+code)
-        assert obj.getParentGeoFeatureGroup().Name == 'WristR'
+        if standalone:
+            obj.Placement = App.Placement(App.Vector(0,0,parts.GRIP_Z),
+                App.Rotation(parts.X,90)*App.Rotation(parts.Y,-info['tilt']))
+            poses[code] = list(rig.preset(10,-5,(-8,12,24,6),info.get('arm',[19,7,72,46])).values())
+        else:
+            assert obj.getParentGeoFeatureGroup().Name == 'WristR'
+            poses[code] = [getattr(doc.Pose, k).Value for k in rig.KEYS]
+        doc.recompute()
         # Shape includes the prop's local grip placement, without the arm transform.
         mesh_data(obj, data)
-        parts.append([obj.Name, 'WristR', code])
-        poses[code] = [getattr(doc.Pose, k).Value for k in rig.KEYS]
+        models.append([obj.Name, 'WristR', code])
         App.closeDocument(doc.Name)
-    save('gear', data, {'WristR':[None,[0]*3,[0]*3]}, parts, poses)
+    save('gear', data, {'WristR':[None,[0]*3,[0]*3]}, models, poses)
 
 
 def export(name, source):

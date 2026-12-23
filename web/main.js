@@ -2,12 +2,13 @@
 // ARC-14 · JIANGJINGZHE 江景哲
 import { createElement, Share2, Github, Download, Orbit, Minus, Plus, Rotate3d, Scan,
   Camera, Maximize, Minimize, Shirt, RotateCcw, PersonStanding, SlidersHorizontal,
-  ChevronRight, Dices, ArrowUpRight, Check, Pause, Hand } from 'lucide';
+  ChevronRight, ChevronLeft, LayoutGrid, X, Dices, ArrowUpRight, Check, Pause, Hand } from 'lucide';
 import { Viewer,clamp } from './viewer.js';
+import catalog from '../design/gear.json';
 
 const $ = id=>document.getElementById(id);
 const icons = {Share2,Github,Download,Orbit,Minus,Plus,Rotate3d,Scan,Camera,Maximize,
-  Shirt,RotateCcw,PersonStanding,SlidersHorizontal,ChevronRight,Dices,ArrowUpRight,Hand};
+  Shirt,RotateCcw,PersonStanding,SlidersHorizontal,ChevronRight,ChevronLeft,LayoutGrid,X,Dices,ArrowUpRight,Hand};
 function icon(data) {
   const el = createElement(data);
   el.setAttribute('aria-hidden','true');
@@ -21,7 +22,7 @@ const looks = [
   ['rest','包扎休养',['#dec397','#96936c','#75482f']],
 ];
 const names = ['站立','挥手','坐姿','迈步','平举','分解'];
-const gearCodes = ['', 'BK35', 'GC35'];
+const gearCodes = ['', ...Object.keys(catalog)];
 let gear = '';
 const groups = ['躯干','左臂','右臂','左腿','右腿'];
 const arm = [['肩前摆',-70,120],['肩外展',0,90],['肘屈曲',0,90],['腕旋转',-180,180]];
@@ -53,7 +54,53 @@ function tile(parent,image,label,action) {
 }
 looks.forEach(([key,label],i)=>tile('looks',key,label,()=>changeLook(i)));
 names.forEach((name,i)=>tile('poses','pose'+(i+1),name,()=>preset(i+1)));
-[...$('gear').children].forEach((btn,i)=>btn.onclick=()=>equip(gearCodes[i]));
+function picture(code) {
+  if (!code) {
+    const hand = icon(Hand);
+    hand.classList.add('palm');
+    return hand;
+  }
+  const img = new Image();
+  img.src = `assets/${code}.webp?v=3`;
+  img.alt = '';
+  return img;
+}
+const modelName = code=>code?code.slice(0,2)+'-'+code.slice(2):'空手';
+for (const code of gearCodes) {
+  const btn = document.createElement('button');
+  const label = document.createElement('b');
+  const caption = document.createElement('small');
+  const item = catalog[code];
+  label.textContent = item ? item.name+item.type : '空手';
+  caption.textContent = item ? modelName(code) : '卸下道具';
+  btn.dataset.code = code;
+  btn.append(picture(code),label,caption,icon(Check));
+  btn.onclick = ()=>equip(code);
+  $('gear').append(btn);
+}
+$('count').textContent = `${gearCodes.length-1} 款`;
+function showLibrary(open,moveFocus=true) {
+  $('controls').hidden = open;
+  $('library').hidden = !open;
+  if (!moveFocus) return;
+  const focus = open ? $('gear').children[gearCodes.indexOf(gear)] : $('browse');
+  focus.focus({preventScroll:true});
+}
+function gearInfo() {
+  pressed('gear',gearCodes.indexOf(gear));
+  $('current').replaceChildren(picture(gear),modelName(gear));
+}
+function stepGear(delta) {
+  equip(gearCodes[(gearCodes.indexOf(gear)+delta+gearCodes.length)%gearCodes.length]);
+}
+$('previous').onclick = ()=>stepGear(-1);
+$('next').onclick = ()=>stepGear(1);
+$('browse').onclick = $('current').onclick = ()=>showLibrary(true);
+$('done').onclick = $('close').onclick = ()=>showLibrary(false);
+$('roll').onclick = ()=>{
+  const options = gearCodes.filter(k=>k && k!==gear);
+  equip(options[Math.floor(Math.random()*options.length)]);
+};
 groups.forEach((name,i)=>{
   const btn = document.createElement('button');
   btn.textContent = name;
@@ -84,8 +131,8 @@ function showInfo() {
 }
 function render(snap=false) {
   const seated = angles.slice(10).every((a,i)=>a===viewer.rig.poses[3][10+i]);
+  if (viewer.gear!==gear) gearInfo();
   viewer.gear = gear;
-  pressed('gear',gearCodes.indexOf(gear));
   viewer.setPose(angles,Number(pose===6),seated,snap);
   pressed('poses',pose-1);
 }
@@ -96,8 +143,7 @@ function poseAngles(i) {
   if (i===1) return [...hold];
   if (i===5) a[9] = hold[9];
   else a.splice(6,4,...hold.slice(6,10));
-  // Lift the seated GC-35 clear of the opposite hand and bent thigh.
-  if (i===3 && gear==='GC35') a[6] = 20;
+  if (i===3 && catalog[gear].seated) a.splice(6,4,...catalog[gear].seated);
   return a;
 }
 async function equip(code) {
@@ -156,6 +202,7 @@ function edit(flag,i=group) {
   }));
 }
 function pick(frame) {
+  if (!$('library').hidden) showLibrary(false);
   if (document.body.classList.contains('expanded')) expand();
   const side = frame.endsWith('R')?1:0;
   const index = /^(Shoulder|Elbow|Wrist)/.test(frame)?1+side:/^(Knee|Hip|Ankle)/.test(frame)?3+side:0;
@@ -178,6 +225,7 @@ function expand() {
 }
 window.addEventListener('keydown',e=>{
   if (e.key==='Escape' && document.body.classList.contains('expanded')) expand();
+  else if (e.key==='Escape' && !$('library').hidden) showLibrary(false);
 });
 $('adjust').onclick = ()=>edit(!editing);
 $('zero').onclick = ()=>{
@@ -234,6 +282,10 @@ $('share').onclick = async()=>{
 };
 function restore() {
   const [state,palette,code] = location.hash.slice(1).split('~');
+  if (state==='arsenal') return changeLook(1,null,null,'SL16').then(()=>{
+    if (location.hash==='#arsenal' && $('loading').hidden) showLibrary(true,false);
+  });
+  if (!$('library').hidden) showLibrary(false);
   if (gearCodes.includes(state)) return changeLook(1,null,null,state);
   const v = state.split(',').map(Number);
   if (v.length!==25 || !v.every(Number.isFinite) || !looks[v[0]] ||
@@ -286,6 +338,7 @@ async function changeLook(index,state,palette,code=gear) {
   }
 }
 showInfo();
+gearInfo();
 try {
   viewer = new Viewer(canvas,pick,()=>{if(viewer.spin) spin(false);});
   window.addEventListener('hashchange',restore);

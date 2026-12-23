@@ -2,6 +2,7 @@
 from pathlib import Path
 import base64
 import io
+import json
 import subprocess
 import sys
 from PIL import Image
@@ -10,15 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parent
 assets = root.parent/'docs'/'assets'
 (root/'.work').mkdir(exist_ok=True)
-for code in ('BK35','GC35'):
-    im = Image.open(root.parent/code/(code+'.png')).convert('RGBA')
-    im = im.crop((0,0,im.width,int(im.height*.8)))
-    im.putalpha(im.convert('L').point(lambda v: min(255,(255-v)*4)))
-    im = im.crop(im.getbbox())
-    im.thumbnail((256,100),Image.Resampling.LANCZOS)
-    im.save(assets/(code+'.webp'),quality=95)
-if '--gear' in sys.argv:
-    sys.exit()
+catalog = json.loads((root.parent/'design/gear.json').read_text())
 subprocess.run(['node_modules/.bin/esbuild','viewer.js','--bundle','--format=iife',
                 '--global-name=ARC','--outfile=.work/view.js'],cwd=root,check=True)
 
@@ -30,7 +23,41 @@ with sync_playwright() as pw:
     page.evaluate("document.head.innerHTML='<base href=\"/\">'")
     page.add_script_tag(path=root/'.work'/'view.js')
     page.evaluate("window.v = new ARC.Viewer(document.querySelector('canvas'),()=>{},()=>{});void 0")
-    for look in ['base','field','rest']:
+    page.evaluate("""async ()=>{
+        await v.show('base');
+        await v.mountProps();
+        v.setPose(v.rig.poses[1],0,false,true);
+        await new Promise(requestAnimationFrame);
+        v.shadows.forEach(o=>o.visible=false);
+        v.rig.frames.Figure.visible=false;
+    }""")
+    for code, info in catalog.items():
+        data = page.evaluate("""([code,tilt])=>{
+            const prop=v.rig.parts.find(p=>p.userData.mode===code).clone();
+            prop.rotation.set(-Math.PI/2,0,tilt*Math.PI/180);
+            prop.visible=true;
+            const geo=prop.geometry.clone();
+            geo.applyQuaternion(prop.quaternion);
+            geo.computeBoundingBox();
+            const center=geo.boundingBox.getCenter(prop.position).negate();
+            center.z+=20;
+            v.scene.add(prop);
+            v.camera.position.set(17,-140,49);
+            v.camera.lookAt(0,0,20);
+            const width=Number(code.slice(2))*.57;
+            Object.assign(v.camera,{top:width,left:-width,right:width,bottom:-width});
+            v.camera.updateProjectionMatrix();
+            v.renderer.shadowMap.needsUpdate=true;
+            const uri=v.snapshot();
+            v.scene.remove(prop);
+            return uri;
+        }""",[code,info['tilt']])
+        im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGBA')
+        im = im.crop(im.getbbox())
+        im.thumbnail((384,176),Image.Resampling.LANCZOS)
+        im.save(assets/(code+'.webp'),quality=96)
+    page.evaluate("v.rig.frames.Figure.visible=true")
+    for look in ([] if '--gear' in sys.argv else ['base','field','rest']):
         page.evaluate('look=>v.show(look)',look)
         for pose in range(7 if look=='base' else 1):
             data = page.evaluate("""async n=>{

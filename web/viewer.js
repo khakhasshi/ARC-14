@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // ARC-14 · JIANGJINGZHE 江景哲
 import * as T from 'three';
+import catalog from '../design/gear.json';
 
 const rad = Math.PI / 180;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -13,7 +14,7 @@ function asset(key) {
 }
 
 async function load(name) {
-  const response = await fetch(`assets/${name}.bin`);
+  const response = await fetch(`assets/${name}.bin${name==='gear'?'?v=3':''}`);
   if (!response.ok) throw Error(`HTTP ${response.status}`);
   const raw = await response.arrayBuffer();
   const buffer = new Uint8Array(raw)[0] === 31
@@ -79,7 +80,7 @@ function articulate(rig, a, explode, look, seat, gear) {
     if (mode===gear) {
       // Stand the loose prop beside the parts, clear of the detached pins.
       mesh.position.x = -19*explode;
-      mesh.rotation.set(0,-Math.PI/2*explode,(mode==='BK35'?18:23)*rad*explode);
+      mesh.rotation.set(0,-Math.PI/2*explode,catalog[mode].tilt*rad*explode);
     }
   }
   frames.Figure.updateMatrixWorld(true);

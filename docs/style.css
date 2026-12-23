@@ -57,14 +57,31 @@ h2 { font-size:18px; margin:0; font-weight:800; line-height:26px; gap:9px; lette
 h2 svg { width:23px; height:23px; stroke-width:2.3px }
 .heading button { font-weight:600; font-size:13px; gap:5px; color:#65645d; min-height:26px }
 .heading svg:not(h2 svg) { width:15px; height:15px }
-.equipment { display:flex; align-items:center; gap:14px }
-.equipment h2 { font-size:15px; white-space:nowrap }
-#gear { flex:1; display:grid; grid-template-columns:.75fr 1fr 1fr; gap:7px }
-#gear button { padding:5px 2px; flex-direction:column; gap:3px; font-size:12px; line-height:16px; border:1.5px solid var(--line); border-radius:11px; background:#f7f6f0 }
-#gear img { height:23px; width:100%; max-width:65px; object-fit:contain; pointer-events:none }
-#gear svg { height:23px }
-#gear button:hover { border-color:var(--ink) }
-#gear button[aria-pressed=true] { border-color:var(--ink); background:#ffead9; box-shadow:inset 0 0 0 1px var(--ink),0 2px var(--ink) }
+.equipment,.quick { display:flex; align-items:stretch; gap:10px; min-width:0 }
+#browse,.quick { border-radius:12px; height:50px }
+#browse { color:var(--milk); background:var(--ink); padding:0 13px; font-size:15px; white-space:nowrap }
+#browse svg { color:var(--accent); width:18px }
+.quick { flex:1; gap:0; background:#f7f6f0; border:1.5px solid #cecdc4; overflow:hidden }
+.quick button { width:34px }
+.quick button:hover { background:#ffead9 }
+#current { flex:1; font-size:14px; min-width:0; white-space:nowrap }
+#current img { width:clamp(38px,4.2vw,64px); height:31px; object-fit:contain }
+#library { gap:clamp(15px,2.6vh,24px) }
+#count { background:#ffead9; border-radius:7px; font:750 13px/1.6 system-ui; padding:0 7px }
+.files { margin:0 14px 0 auto; font-size:13px; gap:5px; color:#605e57 }
+.files svg { width:16px; height:16px }
+.files:hover { color:#b74812 }
+#close { width:32px; height:32px; background:#f2f0e8; border-radius:10px; color:var(--ink) }
+#close svg { width:19px; height:19px }
+#gear { margin:0; grid-template-columns:repeat(3,minmax(0,1fr)) }
+#gear button { gap:2px; padding:18px 5px 12px }
+#gear img { height:clamp(49px,7.6vh,83px); margin-bottom:5px; filter:drop-shadow(0 3px 1px #40322028) }
+#gear b { font-size:14px; font-weight:800 }
+#gear small { font:600 11px/1.45 ui-monospace,Menlo,monospace; color:#656159 }
+#gear .palm { position:static; color:#524f46; background:none; width:32px; padding:0; stroke-width:1.8; height:clamp(49px,7.6vh,83px); display:block; margin-bottom:5px }
+#gear [aria-pressed=true] { background:#ffdfc6 }
+#done { background:var(--accent) }
+#done:hover { background:#ff8b52 }
 .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px }
 .tiles button { position:relative; flex-direction:column; background:#f7f6f0; border:1.5px solid var(--line); border-radius:14px; font-size:14px; font-weight:700; padding:10px 3px 9px; line-height:20px; gap:5px }
 .tiles img { height:clamp(54px,8vh,86px); width:100%; object-fit:contain; pointer-events:none; max-width:100px; transition:transform .2s }
@@ -142,10 +159,16 @@ body.expanded { overflow:hidden }
   .swatches { gap:8px }
   .swatches label { width:17px; height:17px; border-width:1.5px }
   aside { padding:14px; gap:10px; border-radius:19px; box-shadow:3px 4px var(--ink) }
-  .equipment { gap:10px }
-  .equipment h2 { font-size:14px }
-  #gear button { gap:1px; padding:3px 2px }
-  #gear img,#gear svg { height:19px }
+  #browse,.quick { height:45px }
+  #browse { font-size:14px; padding:0 11px; gap:6px }
+  #current { font-size:13px }
+  #library { gap:11px }
+  #gear { gap:7px }
+  #gear button { gap:0; padding:7px 4px 5px }
+  #gear img,#gear .palm { height:clamp(28px,3.9svh,42px); margin-bottom:2px }
+  #gear b { font-size:12px }
+  #gear small { font-size:10px }
+  #gear button > svg:not(.palm) { width:15px; height:15px; right:3px; top:3px }
   .tiles { margin-top:7px; gap:8px }
   .looks img { height:44px }
   .looks button { padding-top:6px }
@@ -162,6 +185,8 @@ body.expanded { overflow:hidden }
   footer { font-size:10px }
 }
 @media(max-width:365px) {
+  #current img { display:none }
+  #gear b { font-size:11px }
   .brand span { display:none }
   .actions button { font-size:13px; gap:4px }
   .dock button { width:36px }

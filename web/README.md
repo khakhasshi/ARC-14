@@ -4,7 +4,7 @@
 
 使用支持 WebGL 2 和 `DecompressionStream` 的现代浏览器。拖动人仔旋转，用滚轮或双指缩放，按住 Shift 拖动或用双指平移。点击人仔部位打开对应的角度面板。键盘聚焦画布时可用方向键、加减号和 Home。左上三个色块可改色。
 
-在「武器」栏切换 [BK-35](https://khakhasshi.github.io/ARC-14/#BK35)、[GC-35](https://khakhasshi.github.io/ARC-14/#GC35) 或空手。道具随右腕移动，点击道具即可调节右臂。预设动作会调整右臂以适应握持。切换造型保留道具，并恢复该造型的初始姿势和颜色。重置可卸下道具。
+打开[武器库](https://khakhasshi.github.io/ARC-14/#arsenal)，点击任意缩略图即可试戴，也可以随机抽取一款。点「完成搭配」返回动作面板，用左右箭头快速切换八款道具或空手。道具随右腕移动，点击道具即可调节右臂。预设动作会调整右臂以适应握持。切换造型保留道具，并恢复该造型的初始姿势和颜色。重置可卸下道具。
 
 分享链接将造型、道具、角度、颜色和视角写入 URL 的 `#` 片段，无需登录。保存图片导出透明背景 PNG。自由调节提供运动学预览，未模拟零件碰撞、材料弹性或重力。
 
@@ -27,7 +27,7 @@ npm run build --prefix web
 
 ## 从 FreeCAD 重新导出
 
-仅修改界面时无需导出模型。`export.py` 读取 `ARC14.FCStd` 和 `DCU/ARC14_DCU.FCStd` 的关节树、各零件局部网格和分面颜色，并从两款道具的装配文档读取右腕局部网格和握持角度。`pack.py` 用 Blender 计算平滑法线，按硬边和颜色拆分顶点，生成三个 gzip 压缩的二进制包。坐标单位为毫米，Z 轴朝上。人仔缩略图使用同一个 Three.js 渲染器生成，道具缩略图取自仓库内的单件渲染图。
+仅修改界面时无需导出模型。`export.py` 读取 `ARC14.FCStd` 和 `DCU/ARC14_DCU.FCStd` 的关节树、各零件局部网格和分面颜色。道具目录由 [gear.json](../design/gear.json) 定义，几何来自 BK、GC 装配文档及 [Arsenal](../Arsenal/) 中的单件模型。`pack.py` 用 Blender 计算平滑法线，按硬边和颜色拆分顶点，生成三个 gzip 压缩的二进制包。坐标单位为毫米，Z 轴朝上。缩略图使用与网页相同的 Three.js 渲染器生成。
 
 以下为 macOS 示例（FreeCAD 26.3、Blender 5.2.1），需要本地站点保持运行：
 
@@ -35,6 +35,7 @@ npm run build --prefix web
 FC=/Applications/FreeCAD.app/Contents/Resources
 env PYTHONPATH="$FC/lib" QT_PLUGIN_PATH="$FC/lib/qt6/plugins" QT_QPA_PLATFORM=offscreen "$FC/bin/python" web/export.py
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python web/pack.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python web/check_fit.py
 python3 web/thumbnails.py
 ```
 
